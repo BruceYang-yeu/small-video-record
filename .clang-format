@@ -1,0 +1,127 @@
+# Linux kernel style .clang-format
+# Reference: mirrors upstream kernel preferences; tuned for C (not C++)
+
+BasedOnStyle: LLVM
+
+# Tabs, width 8, as per kernel coding style
+UseTab: Always
+IndentWidth: 8
+TabWidth: 8
+ContinuationIndentWidth: 8
+
+# 80-col guideline in kernel
+ColumnLimit: 80
+
+# Brace style used by the kernel (K&R / Linux)
+BreakBeforeBraces: Linux
+
+# Keep things expanded for readability; avoid single-line conditionals/blocks
+AllowShortBlocksOnASingleLine: Never
+AllowShortCaseLabelsOnASingleLine: false
+AllowShortFunctionsOnASingleLine: None
+AllowShortIfStatementsOnASingleLine: false
+AllowShortLoopsOnASingleLine: false
+
+# Function return types: do not force breaking at top-level
+AlwaysBreakAfterReturnType: None
+
+# Disable bin-packing of parameters/arguments
+BinPackArguments: false
+BinPackParameters: false
+
+# Pointer stars bind to the identifier (e.g., `char *ptr`)
+DerivePointerAlignment: false
+PointerAlignment: Right
+
+# Do not indent preprocessor directives; keep labels unindented; case labels align with switch
+IndentPPDirectives: None
+IndentGotoLabels: false
+IndentCaseLabels: false
+
+# Spacing and alignment
+SpaceBeforeParens: ControlStatements
+SpacesInParentheses: false
+SpacesInSquareBrackets: false
+SpaceAfterCStyleCast: false
+SpacesBeforeTrailingComments: 2
+AlignAfterOpenBracket: DontAlign
+AlignOperands: false
+AlignConsecutiveAssignments: false
+AlignConsecutiveDeclarations: false
+AlignTrailingComments: false
+KeepEmptyLinesAtTheStartOfBlocks: false
+MaxEmptyLinesToKeep: 1
+
+# Includes: kernel style does not reorder headers
+SortIncludes: false
+IncludeBlocks: Preserve
+
+# Extra brace wrapping preferences consistent with Linux style
+BraceWrapping:
+  AfterFunction: true
+  AfterStruct: true
+  AfterUnion: true
+  AfterClass: false
+  AfterControlStatement: false
+  AfterEnum: false
+  AfterNamespace: false
+  BeforeCatch: false
+  BeforeElse: false
+  IndentBraces: false
+  SplitEmptyFunction: false
+  SplitEmptyRecord: false
+  SplitEmptyNamespace: false
+
+# Macros commonly used as statements; helps line breaking and indentation
+StatementMacros:
+  - printk
+  - pr_debug
+  - pr_info
+  - pr_warn
+  - pr_err
+  - pr_notice
+  - pr_cont
+  - WARN
+  - WARN_ON
+  - WARN_ON_ONCE
+  - WARN_RATELIMIT
+  - WARN_ON_RATELIMIT
+  - BUG
+  - BUG_ON
+  - BUILD_BUG_ON
+  - BUILD_BUG_ON_MSG
+
+# Macros treated like `for` loops; improves formatting of multi-line loops
+ForEachMacros:
+  - for_each_possible_cpu
+  - for_each_online_cpu
+  - for_each_present_cpu
+  - for_each_node
+  - for_each_of_allnodes
+  - for_each_of_allnodes_from
+  - for_each_endpoint_of_node
+  - of_property_for_each_string
+  - of_property_for_each_u32
+  - for_each_set_bit
+  - for_each_set_bit_from
+  - for_each_clear_bit
+  - list_for_each
+  - list_for_each_prev
+  - list_for_each_safe
+  - list_for_each_from
+  - list_for_each_prev_from
+  - list_for_each_entry
+  - list_for_each_entry_reverse
+  - list_for_each_entry_from
+  - list_for_each_entry_continue
+  - list_for_each_entry_safe
+  - list_for_each_entry_safe_from
+  - list_for_each_entry_safe_continue
+  - list_for_each_entry_safe_reverse
+  - hlist_for_each
+  - hlist_for_each_safe
+  - hlist_for_each_entry
+  - hlist_for_each_entry_safe
+  - radix_tree_for_each_slot
+  - xas_for_each
+  - xa_for_each
